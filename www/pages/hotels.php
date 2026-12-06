@@ -8,31 +8,22 @@
     "robots"      => ""
 ]; ?>
 
+<!--
 <section>
     <h1>Hotel Options</h1>
     <p class="uk-text-center">We are preparing some deals for you. Stay tuned.</p>
 </section>
+-->
 
-<?php /*
 <section>
     <h1>Hotel Options</h1>
 
 	<p>
         We have prepared special offers with some hotels around the venue. To get you the best possible deal, consider the following tips:
         <ul>
-            <li>Booking instructions may differ for each hotel! Click on the hotel of your choice to find instructions on how to book the room.</li>
-            <li>We strongly recommend booking a <strong>flexible / refundable</strong> option. Prices may vary (downwards!) until a day before the con.</li>
+            <li>Take your time to check the dates and cancellation conditions of your booking before committing to a reservation!</li>
             <li>The hotels presented here are a selection. Check out our partner deals below, other hotels, hostels and AirBnBs for more options.</li>
-            <!--
-            <li>As for the dates to book, consider this:</li>
-            <ul>
-                <li>The Summerboat party is taking place a day before the con, on Tuesday, September 17th</li>
-                <li>Check-in starts on Wednesday, September 18th with the Opening Ceremony happening that same day</li>
-                <li>Closing Ceremony is on Saturday, September 21st</li>
-                <li>The Big Blue Dance is held from Saturday (Sep 21st) evening till Sunday (Sep 22nd) morning</li>
-                <li>There's no further program planned for Sunday September 22nd, save for Dead Dog Day</li>
-            </ul>
-            -->
+
         </ul>
     </p>
 
@@ -40,6 +31,7 @@
 
     <div uk-filter="target: .js-filter">
 
+    <!--
     <div class="uk-grid-small uk-grid-divider uk-child-width-auto" uk-grid>
         <div>
             <ul class="uk-subnav uk-subnav-pill">
@@ -57,6 +49,7 @@
             </ul>
         </div>
     </div>
+    -->
 
 	<div class="uk-grid-small uk-child-width-1-2@s uk-child-width-1-3@m uk-child-width-1-4@l uk-margin-bottom js-filter" uk-grid>
 		<?php
@@ -77,9 +70,10 @@
 					<?php include_once($path . $file); ?>
 				</div>
 			</div>
-
+            
 			<div data-breakfast="<?= ($frontmatter["breakfast"]? "yes": "no") ?>" data-price="<?= $frontmatter["metaprice"] ?>" data-distance="<?= $frontmatter["distance"] ?>">
-				<div class="uk-card uk-card-small uk-card-default uk-card-hover" uk-toggle="target: #ef-hotel-<?= $frontmatter["id"] ?>">
+                <?= $frontmatter["directhref"]? '<a href="'.$frontmatter["directhref"].'" target="_blank" class="hide-ext" style="text-decoration: none">' : '' ?>
+				<div class="uk-card uk-card-small uk-card-default uk-card-hover" <?= $frontmatter["directhref"]? '' : 'uk-toggle="target: #ef-hotel-'.$frontmatter["id"].'"'?>>
                     <div class="uk-card-media-top">
                         <img src="img/pages/hotels/<?= $frontmatter["id"] ?>.jpg" alt="<?= $frontmatter['title'] ?> room" />
                     </div>
@@ -92,16 +86,17 @@
                         <h3 class="uk-card-title">
                             <?= $frontmatter["title"] ?>
                         </h3>
-                        💸 <strong><?= $frontmatter["price"] ?>€</strong> / night; ↔️ <strong><?= $frontmatter["distance"] ?> km</strong> to CCH
+                        <!--💸 <strong><?= $frontmatter["price"] ?>€</strong> / night; -->↔️ <strong><?= $frontmatter["distance"] ?> m</strong> from CCH
                     </div>
 				</div>
+                <?= $frontmatter["directhref"]? '</a>' : '' ?>
 			</div>
 		<?php } ?>
 	</div>
     <hr />
     &copy; All image rights belong to their respective Hotel.
 </section>
-*/ ?>
+
 
 
 <section>
