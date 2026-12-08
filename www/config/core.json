@@ -350,7 +350,7 @@
 		"website": {
 			"accessible": true,
 			"cat": "Policies",
-			"nav": "About the Website",
+			"nav": false,
 			"uri": "website.php"
 		},
 		"website/art": {
